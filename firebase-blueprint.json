@@ -1,0 +1,687 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, learning progress, and personalization settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "trackFocus": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity", "all"]
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "studyMinutes": {
+          "type": "integer"
+        },
+        "dailyGoalMinutes": {
+          "type": "integer"
+        },
+        "completedLessons": {
+          "type": "array"
+        },
+        "completedProjects": {
+          "type": "array"
+        },
+        "completedLabs": {
+          "type": "array"
+        },
+        "completedCompetitions": {
+          "type": "array"
+        },
+        "completedDailyDates": {
+          "type": "array"
+        },
+        "recommendedLevel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "weakTopics": {
+          "type": "array"
+        },
+        "themePreference": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "trackFocus",
+        "xp",
+        "rating",
+        "streakDays",
+        "completedLessons",
+        "weakTopics",
+        "themePreference",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Recorded chapter quiz or final examination attempt with score and AI analysis.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity"]
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["chapter_quiz", "final_exam"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "percentage": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "timeSpentSeconds": {
+          "type": "integer"
+        },
+        "weakTopics": {
+          "type": "array"
+        },
+        "aiAnalysis": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "bookId",
+        "chapterId",
+        "examTitle",
+        "examType",
+        "score",
+        "totalQuestions",
+        "percentage",
+        "passed",
+        "timeSpentSeconds",
+        "weakTopics",
+        "aiAnalysis",
+        "createdAt"
+      ]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student programming or defensive security assignment submission and automated feedback.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity"]
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "language": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "security"]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "graded"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "aiFeedback": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "bookId",
+        "chapterId",
+        "lessonId",
+        "title",
+        "language",
+        "code",
+        "status",
+        "score",
+        "aiFeedback",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "LearningHistoryEntry": {
+      "title": "LearningHistoryEntry",
+      "description": "Chronological learning activity event for student history.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["lesson", "quiz", "exam", "assignment", "ai_session", "project", "cyber_lab", "competition", "placement", "revision", "interview", "daily_challenge"]
+        },
+        "bookId": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "type",
+        "bookId",
+        "title",
+        "detail",
+        "xpEarned",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly visible non-PII student ranking record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "trackFocus": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity", "all"]
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "completedLessonsCount": {
+          "type": "integer"
+        },
+        "examsPassedCount": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "trackFocus",
+        "xp",
+        "rating",
+        "streakDays",
+        "completedLessonsCount",
+        "examsPassedCount",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "DiscussionPost": {
+      "title": "DiscussionPost",
+      "description": "Student study discussion post on programming or defensive cybersecurity topics.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "bookId": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity", "general"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "helpfulCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "bookId",
+        "title",
+        "body",
+        "helpfulCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Verified platform administrator privilege document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide academy notice created by verified admins.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["info", "important", "deadline"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "title", "message", "priority", "createdAt", "updatedAt"]
+    },
+    "CustomCourseItem": {
+      "title": "CustomCourseItem",
+      "description": "Admin-published supplemental module or lesson note.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bookId": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "cybersecurity"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "body": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "bookId", "title", "level", "summary", "body", "createdAt", "updatedAt"]
+    },
+    "CompetitionItem": {
+      "title": "CompetitionItem",
+      "description": "Admin-managed challenge or timed coding competition.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "language": {
+          "type": "string",
+          "enum": ["cpp", "python", "c", "security"]
+        },
+        "xpReward": {
+          "type": "integer"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "title", "language", "xpReward", "durationMinutes", "description", "createdAt", "updatedAt"]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Recorded incorrect exam or quiz answer for targeted remediation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "enum": ["cpp", "python", "c", "cybersecurity"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "questionPrompt": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "selectedAnswer": { "type": "string", "maxLength": 400 },
+        "correctAnswer": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "explanation": { "type": "string", "maxLength": 1200 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "bookId", "topic", "questionPrompt", "selectedAnswer", "correctAnswer", "explanation", "resolved", "createdAt", "updatedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Collaborative student learning group working on courses or projects.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "track": { "type": "string", "enum": ["cpp", "python", "c", "cybersecurity", "all"] },
+        "projectGoal": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "memberCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "name", "track", "projectGoal", "description", "memberCount", "createdAt", "updatedAt"]
+    },
+    "StudyGroupMember": {
+      "title": "StudyGroupMember",
+      "description": "Membership record for a student inside a Learning Group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["creator", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "uid", "displayName", "role", "joinedAt"]
+    },
+    "StudyGroupMessage": {
+      "title": "StudyGroupMessage",
+      "description": "Collaborative message or project note inside a Learning Group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "kind": { "type": "string", "enum": ["chat", "milestone"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "authorId", "authorName", "body", "kind", "createdAt"]
+    },
+    "BattleSubmission": {
+      "title": "BattleSubmission",
+      "description": "Verified student Code Battle submission and test suite score.",
+      "type": "object",
+      "properties": {
+        "battleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "language": { "type": "string", "enum": ["cpp", "python", "c", "security"] },
+        "passedCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "score": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["battleId", "uid", "displayName", "language", "passedCount", "totalCount", "score", "isPublic", "submittedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owned private student profile and progress state (contains PII email, owner-only access)."
+    },
+    "/users/{userId}/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Student quiz and final exam score records."
+    },
+    "/users/{userId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Student programming assignment submissions and AI grading feedback."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/LearningHistoryEntry" },
+      "description": "Student learning activity log."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "Student wrong-answer mistake history for targeted exercises."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public student leaderboard stats without PII."
+    },
+    "/discussions/{postId}": {
+      "schema": { "$ref": "#/entities/DiscussionPost" },
+      "description": "Community learning discussions across the four tracks."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Student-created collaborative study groups."
+    },
+    "/studyGroups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/StudyGroupMember" },
+      "description": "Verified study group members."
+    },
+    "/studyGroups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudyGroupMessage" },
+      "description": "Collaborative messages and project updates inside a study group."
+    },
+    "/battleSubmissions/{entryId}": {
+      "schema": { "$ref": "#/entities/BattleSubmission" },
+      "description": "Public Code Battle verified submissions and points."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role directory enforced strictly for verified administrators."
+    },
+    "/announcements/{itemId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global platform announcements authored by admins."
+    },
+    "/customCourses/{itemId}": {
+      "schema": { "$ref": "#/entities/CustomCourseItem" },
+      "description": "Admin-managed supplemental modules and curriculum items."
+    },
+    "/competitions/{itemId}": {
+      "schema": { "$ref": "#/entities/CompetitionItem" },
+      "description": "Admin-scheduled coding sprints and challenges."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "THE FUTURE — Learn Today. Build Tomorrow.",
+  "description": "An international intelligent educational platform for mastering C++, Python, C, and Defensive Cybersecurity with interactive 3D books, timed exams, a live code lab, and a Gemini AI Personal Teacher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
